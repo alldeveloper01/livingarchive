@@ -8,6 +8,7 @@ export default function Home() {
   const [passphrase, setPassphrase] = useState('');
   const [gateError, setGateError] = useState('');
   const [articleHtml, setArticleHtml] = useState('');
+  const audioRef = useRef(null);
 
   async function tryUnlock() {
     const res = await fetch('/api/verify', {
@@ -18,6 +19,7 @@ export default function Home() {
     if (res.ok) {
       setGateError('');
       setStage('cover');
+      if (audioRef.current) audioRef.current.play().catch(() => {});
       const contentRes = await fetch('/api/content');
       if (contentRes.ok) {
         const data = await contentRes.json();
@@ -97,6 +99,8 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      <audio ref={audioRef} src="/music.mp3" loop preload="auto" />
     </>
   );
 }
